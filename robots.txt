@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /blog/preview/
+Disallow: /report/
+Disallow: /materials.html
+Disallow: /raspakovka.html
+Disallow: /recommendations.html
+Disallow: /scripts.html
+Disallow: /outreach.html
+Disallow: /cards.html
+Disallow: /reviews.html
+
+Sitemap: https://nsk-dom.online/sitemap.xml

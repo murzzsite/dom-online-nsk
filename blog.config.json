@@ -1,0 +1,36 @@
+{
+  "siteName": "Дом.online",
+  "siteUrl": "https://nsk-dom.online",
+  "lang": "ru",
+  "repo": "murzzsite/dom-online-nsk",
+  "ref": "NQS9YG9M5E",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Полезные статьи о покупке новостройки в Новосибирске: ипотека, скидки застройщиков, выбор жилого комплекса.",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Дом.online",
+    "jobTitle": "",
+    "type": "Organization"
+  },
+  "ctaTitle": "Остались вопросы?",
+  "ctaText": "Оставьте заявку, и мы разберём вашу ситуацию и подскажем следующий шаг.",
+  "ctaButton": "Оставить заявку",
+  "ctaUrl": "/#contact",
+  "disclaimer": "",
+  "telegramNotify": false,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/privacy.html",
+    "/presentation.html"
+  ],
+  "indexNowKey": "185e357bf9bad0a193e8a7fa4b54fcdf",
+  "previewSecret": "f0f82c32f3e9f31a",
+  "theme": {
+    "accent": "var(--accent)",
+    "ink": "var(--ink)",
+    "accent-soft": "color-mix(in srgb, var(--accent) 10%, #ffffff)"
+  }
+}

@@ -275,6 +275,14 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.18); }
 .fab__btn--call { background: var(--ink); }
 .fab__btn svg { width: 24px; height: 24px; }
 
+/* ===== cookie ===== */
+.cookie { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60; max-width: 560px; display: flex; gap: 14px; align-items: center; background: var(--paper); border: 1px solid var(--dim); border-radius: 18px; padding: 14px 16px; box-shadow: 0 10px 40px rgba(15, 30, 43, .14); font-size: .88rem; line-height: 1.45; }
+.cookie p { margin: 0; }
+.cookie a { color: var(--accent); }
+.cookie__btn { flex-shrink: 0; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; cursor: pointer; }
+.cookie__btn:hover { background: var(--accent-hover); }
+@media (max-width: 560px) { .cookie { flex-direction: column; align-items: stretch; left: 12px; right: 12px; bottom: 12px; } }
+
 /* ===== reveal ===== */
 .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0ms); }
 .js .reveal.is-visible { opacity: 1; transform: none; }

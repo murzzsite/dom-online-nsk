@@ -22,7 +22,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/NQS9YG9M5E'
     nav.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', open);
   });
-  $$('a', nav).forEach(a => a.addEventListener('click', () => {
+  if (nav) $$('a', nav).forEach(a => a.addEventListener('click', () => {
     burger.classList.remove('is-open'); nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', false);
   }));
 
@@ -118,7 +118,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/NQS9YG9M5E'
     $('#rMkt').textContent = rub(other) + '/мес';
     $('#rOver').textContent = 'Переплата за весь срок: ' + rub(our * y * 12 - loan);
     $('#rSave').textContent = 'Экономия: ' + rub(Math.max(0, other - our)) + ' в месяц';
-    calcSummary = `Калькулятор: цена ${rub(p)}, взнос ${dp}%, срок ${y} л., платёж по программе 0,5% — ${rub(our)}/мес`;
+    calcSummary = `Калькулятор: цена ${rub(p)}, взнос ${dp}%, срок ${y} л., платёж по программе 0,5%: ${rub(our)}/мес`;
   };
   [price, down, term, mkt].forEach(el => el?.addEventListener('input', calc));
   if (price) calc();
@@ -265,4 +265,20 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/NQS9YG9M5E'
       setTimeout(() => { label.textContent = orig; btn.disabled = false; }, 3500);
     }
   });
+  // ===== cookie notice =====
+  (() => {
+    let seenCookie = false;
+    try { seenCookie = localStorage.getItem('cookie_ok') === '1'; } catch (e) {}
+    if (seenCookie) return;
+    const box = document.createElement('div');
+    box.className = 'cookie';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Уведомление о cookie');
+    box.innerHTML = '<p>Сайт использует файлы cookie, чтобы работать корректно. Оставаясь на сайте, вы соглашаетесь с <a href="/privacy.html">политикой обработки данных</a>.</p><button type="button" class="cookie__btn">Понятно</button>';
+    document.body.appendChild(box);
+    box.querySelector('button').addEventListener('click', () => {
+      try { localStorage.setItem('cookie_ok', '1'); } catch (e) {}
+      box.remove();
+    });
+  })();
 })();
