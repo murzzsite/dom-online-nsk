@@ -256,6 +256,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/NQS9YG9M5E'
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       label.textContent = 'Заявка отправлена';
       status.textContent = 'Спасибо! Свяжемся с вами в ближайшее время.';
+      try { if (typeof ym === 'function') ym(93656462, 'reachGoal', 'lead'); } catch (_) {}
       form.reset(); $('#calcField').value = '';
     } catch (err) {
       console.error(err);
