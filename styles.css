@@ -230,6 +230,31 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.18); }
 .rv figcaption { font-family: var(--font-display); font-weight: 500; font-size: 1rem; }
 .reviews__foot { display: flex; flex-wrap: wrap; gap: 16px 32px; }
 
+/* ===== case ===== */
+.case { padding: var(--section) 0; background: var(--ground); }
+.case__title { max-width: 24ch; }
+.case__top { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 6vw, 96px); margin-top: clamp(32px, 5vw, 64px); align-items: start; }
+.case__copy { display: grid; gap: 18px; max-width: 58ch; }
+.case__copy .lead { max-width: none; }
+.case__stats { display: grid; gap: 0; border-top: 3px solid var(--ink); }
+.case__stats div { padding: 18px 0; border-bottom: 1px solid var(--dim); }
+.case__stats dt { font-size: .95rem; color: #4A5D6B; }
+.case__stats dd { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -0.025em; line-height: 1.15; margin-top: 4px; }
+.case__stats s { display: block; font-family: var(--font-text); font-size: 1rem; letter-spacing: 0; font-weight: 500; text-decoration: none; color: #4A5D6B; margin-top: 2px; }
+.case__sub { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.1rem, 1.8vw, 1.4rem); letter-spacing: -0.02em; margin: clamp(48px, 6vw, 80px) 0 20px; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 2vw, 24px); align-items: start; }
+.shot a { display: block; background: var(--ink); padding: 8px; transition: transform .4s var(--ease); }
+.shot a:hover { transform: translateY(-6px); }
+.shot img { width: 100%; height: auto; }
+.shot figcaption { margin-top: 10px; font-size: .95rem; color: #4A5D6B; }
+.shots--tall { max-width: 900px; }
+.case__cta { margin-top: clamp(40px, 5vw, 64px); }
+@media (max-width: 900px) {
+  .case__top { grid-template-columns: 1fr; }
+  .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 8px; scrollbar-width: thin; }
+  .shot { flex: 0 0 min(300px, 78vw); scroll-snap-align: start; }
+}
+
 /* ===== faq ===== */
 .faq { padding: var(--section) 0; }
 .faq__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 6vw, 96px); align-items: start; }
