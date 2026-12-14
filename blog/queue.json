@@ -1,7 +1,32 @@
 {
   "site": "https://nsk-dom.online",
   "updated": "2026-12-14",
-  "awaiting": [],
+  "awaiting": [
+    {
+      "slug": "bank-otkazal-v-ipoteke-chto-delat",
+      "path": "articles/bank-otkazal-v-ipoteke-chto-delat.md",
+      "title": "Банк отказал в ипотеке: что делать и как подать заявку снова",
+      "description": "Что делать после отказа в ипотеке: как разобраться в возможных причинах, что проверить, когда подавать снова и как помогает брокер в Новосибирске.",
+      "reading_time": "5 мин чтения",
+      "preview_url": "https://nsk-dom.online/blog/preview/21691e1627ed/bank-otkazal-v-ipoteke-chto-delat/"
+    },
+    {
+      "slug": "ipoteka-bez-pervonachalnogo-vznosa-novosibirsk",
+      "path": "articles/ipoteka-bez-pervonachalnogo-vznosa-novosibirsk.md",
+      "title": "Ипотека без первоначального взноса в Новосибирске: как купить новостройку без накоплений",
+      "description": "Как купить новостройку в Новосибирске без накоплений на взнос: варианты, расчёт платежа, материнский капитал и что проверить до брони квартиры.",
+      "reading_time": "5 мин чтения",
+      "preview_url": "https://nsk-dom.online/blog/preview/c111c9ac3cd1/ipoteka-bez-pervonachalnogo-vznosa-novosibirsk/"
+    },
+    {
+      "slug": "trade-in-kvartiry-na-novostroyku-novosibirsk",
+      "path": "articles/trade-in-kvartiry-na-novostroyku-novosibirsk.md",
+      "title": "Обмен старой квартиры на новостройку в Новосибирске: как проходит trade-in",
+      "description": "Как обменять свою квартиру на новостройку в Новосибирске: порядок действий, продажа старого жилья, ипотека, сроки и на чём легко ошибиться.",
+      "reading_time": "5 мин чтения",
+      "preview_url": "https://nsk-dom.online/blog/preview/483977e1ac4b/trade-in-kvartiry-na-novostroyku-novosibirsk/"
+    }
+  ],
   "scheduled": [],
   "published": [
     {
