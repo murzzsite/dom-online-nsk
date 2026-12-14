@@ -1,16 +1,7 @@
 {
   "site": "https://nsk-dom.online",
   "updated": "2026-12-14",
-  "awaiting": [
-    {
-      "slug": "kupit-novostroyku-distancionno-novosibirsk",
-      "path": "articles/kupit-novostroyku-distancionno-novosibirsk.md",
-      "title": "Как купить квартиру в новостройке Новосибирска дистанционно",
-      "description": "Как купить квартиру в новостройке Новосибирска из другого города: показ онлайн, ипотека, документы, электронная регистрация и чек-лист.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://nsk-dom.online/blog/preview/61cc4eaec6ed/kupit-novostroyku-distancionno-novosibirsk/"
-    }
-  ],
+  "awaiting": [],
   "scheduled": [
     {
       "slug": "bank-otkazal-v-ipoteke-chto-delat",
@@ -21,6 +12,11 @@
       "slug": "ipoteka-bez-pervonachalnogo-vznosa-novosibirsk",
       "title": "Ипотека без первоначального взноса в Новосибирске: как купить новостройку без накоплений",
       "date": "2026-12-22"
+    },
+    {
+      "slug": "kupit-novostroyku-distancionno-novosibirsk",
+      "title": "Как купить квартиру в новостройке Новосибирска дистанционно",
+      "date": "2027-01-05"
     },
     {
       "slug": "trade-in-kvartiry-na-novostroyku-novosibirsk",
