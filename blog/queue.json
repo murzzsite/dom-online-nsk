@@ -1,13 +1,8 @@
 {
   "site": "https://nsk-dom.online",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "bank-otkazal-v-ipoteke-chto-delat",
-      "title": "Банк отказал в ипотеке: что делать и как подать заявку снова",
-      "date": "2026-12-15"
-    },
     {
       "slug": "ipoteka-bez-pervonachalnogo-vznosa-novosibirsk",
       "title": "Ипотека без первоначального взноса в Новосибирске: как купить новостройку без накоплений",
@@ -25,6 +20,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "bank-otkazal-v-ipoteke-chto-delat",
+      "title": "Банк отказал в ипотеке: что делать и как подать заявку снова",
+      "url": "https://nsk-dom.online/blog/bank-otkazal-v-ipoteke-chto-delat/",
+      "date": "2026-12-15"
+    },
     {
       "slug": "kak-kupit-novostroyku-novosibirsk",
       "title": "Как купить квартиру в новостройке в Новосибирске: пошаговый план от выбора до ключей",
