@@ -1,13 +1,8 @@
 {
   "site": "https://nsk-dom.online",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "ipoteka-bez-pervonachalnogo-vznosa-novosibirsk",
-      "title": "Ипотека без первоначального взноса в Новосибирске: как купить новостройку без накоплений",
-      "date": "2026-12-22"
-    },
     {
       "slug": "kupit-novostroyku-distancionno-novosibirsk",
       "title": "Как купить квартиру в новостройке Новосибирска дистанционно",
@@ -20,6 +15,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "ipoteka-bez-pervonachalnogo-vznosa-novosibirsk",
+      "title": "Ипотека без первоначального взноса в Новосибирске: как купить новостройку без накоплений",
+      "url": "https://nsk-dom.online/blog/ipoteka-bez-pervonachalnogo-vznosa-novosibirsk/",
+      "date": "2026-12-22"
+    },
     {
       "slug": "bank-otkazal-v-ipoteke-chto-delat",
       "title": "Банк отказал в ипотеке: что делать и как подать заявку снова",
