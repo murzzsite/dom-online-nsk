@@ -1,20 +1,21 @@
 {
   "site": "https://nsk-dom.online",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "awaiting": [],
   "scheduled": [
     {
       "slug": "kupit-novostroyku-distancionno-novosibirsk",
       "title": "Как купить квартиру в новостройке Новосибирска дистанционно",
       "date": "2027-01-05"
-    },
-    {
-      "slug": "trade-in-kvartiry-na-novostroyku-novosibirsk",
-      "title": "Обмен старой квартиры на новостройку в Новосибирске: как проходит trade-in",
-      "date": "2026-12-29"
     }
   ],
   "published": [
+    {
+      "slug": "trade-in-kvartiry-na-novostroyku-novosibirsk",
+      "title": "Обмен старой квартиры на новостройку в Новосибирске: как проходит trade-in",
+      "url": "https://nsk-dom.online/blog/trade-in-kvartiry-na-novostroyku-novosibirsk/",
+      "date": "2026-12-29"
+    },
     {
       "slug": "ipoteka-bez-pervonachalnogo-vznosa-novosibirsk",
       "title": "Ипотека без первоначального взноса в Новосибирске: как купить новостройку без накоплений",
