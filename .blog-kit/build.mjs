@@ -139,7 +139,37 @@ function loadChrome() {
 loadChrome();
 const theme = CFG.theme || {};
 
+// Use each published article’s cover unless the author supplied a separate image.
+const LINK_COVERS = {
+  "/blog/": [
+    "share-63c1580a2f10.png",
+    "Как выбрать новостройку в Новосибирске"
+  ],
+  "/blog/trade-in-kvartiry-na-novostroyku-novosibirsk/": [
+    "share-b43d34d13162.png",
+    "Как обменять квартиру на новостройку в Новосибирске"
+  ],
+  "/blog/ipoteka-bez-pervonachalnogo-vznosa-novosibirsk/": [
+    "share-5f89e4caa2d6.png",
+    "Как устроена ипотека без первого взноса в Новосибирске"
+  ],
+  "/blog/bank-otkazal-v-ipoteke-chto-delat/": [
+    "share-ca77bfc09390.png",
+    "Что делать после отказа в ипотеке"
+  ],
+  "/blog/kak-kupit-novostroyku-novosibirsk/": [
+    "share-a2fa69e45166.png",
+    "Как купить квартиру в новостройке Новосибирска"
+  ],
+  "/blog/kupit-novostroyku-distancionno-novosibirsk/": [
+    "share-b73e7b1d15c8.png",
+    "Как купить квартиру в новостройке Новосибирска дистанционно"
+  ]
+};
 function page({ title, description, canonical, robots, ogImage, ogType = 'website', body, jsonld = [], bodyClass = '' }) {
+  const previewOnly = (robots || "").includes("noindex");
+  const cover = !ogImage && !previewOnly && canonical && canonical.startsWith(SITE + "/blog/")
+    ? (LINK_COVERS[canonical.slice(SITE.length)] || LINK_COVERS["/blog/"]) : null;
   return `<!DOCTYPE html>
 <html lang="${CFG.lang || 'ru'}">
 <head>
@@ -154,7 +184,10 @@ function page({ title, description, canonical, robots, ogImage, ogType = 'websit
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="ru_RU">
-${ogImage ? `<meta property="og:image" content="${ogImage}">` : ''}
+${ogImage ? `<meta property="og:image" content="${ogImage}">` : cover ? `<meta property="og:image" content="${SITE}/images/blog-covers/${cover[0]}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(cover[1])}">` : ''}
 <link rel="alternate" type="application/rss+xml" title="${esc(CFG.siteName)} - блог" href="${SITE}/feed.xml">
 ${themeColor}
 ${headLinks}
