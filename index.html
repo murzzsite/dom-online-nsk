@@ -518,5 +518,37 @@
 
 <script src="script.js"></script>
 <script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"dom-online-nsk",p:location.pathname||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
+<script id="article-topic">
+(() => {
+  function prepareTopic() {
+    const key = new URLSearchParams(location.search).getAll('topic');
+    if (location.hash !== '#contact' || key.length !== 1) return;
+    const topics = {
+      "exchange": [
+            "Trade-in (обмен квартиры)",
+            ""
+      ],
+      "mortgage": [
+            "Ипотека",
+            ""
+      ],
+      "newbuild": [
+            "Квартира в новостройке",
+            ""
+      ]
+};
+    if (!Object.prototype.hasOwnProperty.call(topics, key[0])) return;
+    const [service] = topics[key[0]];
+    const form = document.getElementById('leadForm');
+    const choice = form?.elements.namedItem('interest');
+    if (!choice || choice.selectedIndex !== 0) return;
+    if (!Array.from(choice.options).some(option => option.value === service)) return;
+    choice.value = service;
+    choice.dispatchEvent(new Event('change', {bubbles:true}));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prepareTopic, {once:true});
+  else prepareTopic();
+})();
+</script>
 </body>
 </html>
