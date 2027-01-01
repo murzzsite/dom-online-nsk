@@ -257,8 +257,25 @@ function withChecklistSource(lead) {
 
   // ===== form -> worker -> telegram =====
   const form = $('#leadForm'), status = $('#formStatus');
+  let sendingLead = false;
+  async function submitLead(options) {
+    const request = new AbortController();
+    const deadline = setTimeout(() => request.abort(), 15000);
+    sendingLead = true;
+    try {
+      const response = await fetch(LEAD_ENDPOINT, { ...options, signal: request.signal });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const receipt = await response.json();
+      if (!receipt || receipt.ok !== true) throw new Error('No delivery confirmation');
+    } finally {
+      clearTimeout(deadline);
+      sendingLead = false;
+    }
+  }
+
   form?.addEventListener('submit', async e => {
     e.preventDefault();
+    if (sendingLead) return;
     const btn = form.querySelector('button[type="submit"]');
     const label = btn.querySelector('span');
     const orig = label.textContent;
@@ -274,16 +291,15 @@ function withChecklistSource(lead) {
     payload.comment = [payload.interest, payload.calc].filter(Boolean).join('. ');
     btn.disabled = true; label.textContent = 'Отправляем…'; status.textContent = '';
     try {
-      const resp = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      await submitLead({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
       label.textContent = 'Заявка отправлена';
       status.textContent = 'Спасибо! Свяжемся с вами в ближайшее время.';
       try { if (typeof ym === 'function') ym(93656462, 'reachGoal', 'lead'); } catch (_) {}
       form.reset(); $('#calcField').value = '';
     } catch (err) {
       console.error(err);
-      label.textContent = 'Не отправилось';
-      status.textContent = 'Не удалось отправить. Позвоните нам: +7 913 009-66-39';
+      label.textContent = 'Нет подтверждения';
+      status.textContent = 'Не удалось подтвердить отправку. Данные остались в форме. Позвоните нам: +7 913 009-66-39';
     } finally {
       setTimeout(() => { label.textContent = orig; btn.disabled = false; }, 3500);
     }
